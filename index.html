@@ -143,11 +143,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border);border
 
 <style>
 .page-head h1{margin:8px 0 4px;font-size:28px;line-height:1.15}.page-head{margin-bottom:16px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.chip{display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--text-2);border:1px solid transparent;margin:0 4px 4px 0;cursor:pointer}
-.chip.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
-button.chip{min-height:32px}
-@media(max-width:640px){.filters{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -20px 12px;padding:0 20px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.filters::-webkit-scrollbar{display:none}.filters .chip{flex:none;margin:0;white-space:nowrap}}
+.chip{display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--text-2);border:1px solid transparent;margin:0 4px 4px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
 .card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .12s,border-color .12s;cursor:pointer}
 .card:hover{transform:translateY(-2px);border-color:var(--accent)}
@@ -164,8 +160,6 @@ button.chip{min-height:32px}
 .facts li{padding:2px 0}.facts b{color:var(--text);font-weight:600}
 .tip{font-size:13px;background:var(--surface-2);border-radius:8px;padding:7px 10px;margin:0 0 10px}
 .foot{margin-top:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px}
-.status{font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--border);color:var(--text-2)}
-.status.must{color:var(--xmas);border-color:color-mix(in srgb,var(--xmas) 50%,var(--border))}
 .been{margin-left:auto;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:3px 10px;cursor:pointer;font-size:12.5px;min-height:32px}
 .details-btn{border:0;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:12.5px;min-height:32px;font-weight:600}.details-btn:hover{text-decoration:none;filter:brightness(.97)}
 .been[aria-pressed=true]{background:#e7f6ec;color:#0f7b2a;border-color:#9fd6ac}
@@ -174,7 +168,6 @@ button.chip{min-height:32px}
 </style>
 <section class="view" id="v-list" hidden>
 <div class="page-head"><h1 id="listTitle"></h1><div class="muted" id="listDesc"></div></div>
-<div class="filters" id="filters"></div>
 <div class="grid" id="grid"></div>
 </section>
 
@@ -551,8 +544,7 @@ function card(it){
  <p class="tldr">${esc(zh[1])}</p>
  <ul class="facts">${it.facts.slice(0,2).map(([k,v])=>`<li><b>${esc(FACT_ZH[k]||k)}:</b> ${esc(v)}</li>`).join('')}</ul>
  <p class="tip">${esc(zh[2])}</p>
- <div class="foot">${it.tags.slice(0,2).map(t=>`<span class="chip" data-tag="${esc(t)}">${esc(t)}</span>`).join('')}
- <span class="status ${it.status}">${it.status==="must"?"强烈推荐":"有时间再去"}</span>
+ <div class="foot">${it.tags.slice(0,2).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}
  <button class="details-btn" data-detail="${it.id}">查看详情 →</button>
  <button class="been" data-id="${it.id}" aria-pressed="${!!been[it.id]}">${been[it.id]?"✓ 已打卡":"标记打卡"}</button></div>
  </div></article>`;
@@ -569,16 +561,11 @@ function renderHome(){
 
 // ---- lists
 const EAT_ORDER=["sonrisa","unico","casaromana","bistrot","blackiron","frame","hivehoney","gadabout","merchant","hygge","onggi","wakaze","giggling","grand","etci","jimmys","karamay","guilin","jiangnan","mrwang","redchina","foodhall","kai","breadhoney","bridge","kayal","bobbys","mowgli"];
-let tagFilter=null;
 function renderList(cat){
  const c=CATS[cat];$("listTitle").textContent=c.name;$("listDesc").textContent=c.desc;
  const its=ITEMS.filter(i=>i.cat===cat);
  if(cat==="eat")its.sort((a,b)=>EAT_ORDER.indexOf(a.id)-EAT_ORDER.indexOf(b.id));
- const tags=[...new Set(its.flatMap(i=>i.tags))];
- if(tagFilter&&!tags.includes(tagFilter))tagFilter=null;
- $("filters").innerHTML=`<button class="chip ${tagFilter?'':'on'}" data-f="">全部 ${its.length}</button><button class="chip ${tagFilter==='__must'?'on':''}" data-f="__must">强烈推荐</button>`+tags.map(t=>`<button class="chip ${tagFilter===t?'on':''}" data-f="${esc(t)}">${esc(t)}</button>`).join('');
- const shown=its.filter(i=>!tagFilter||(tagFilter==="__must"?i.status==="must":i.tags.includes(tagFilter)));
- $("grid").innerHTML=shown.map(card).join('');
+ $("grid").innerHTML=its.map(card).join('');
 }
 
 // ---- map
@@ -636,7 +623,7 @@ function route(){
  $("hero").hidden=h!=="home";
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==="#"+h));
  if(VIEWS[h]==="v-list")renderList(h==="christmas"?"xmas":h);
- if(pendingJump){const id=pendingJump;pendingJump=null;tagFilter=null;if(VIEWS[h]==="v-list")renderList(h==="christmas"?"xmas":h);requestAnimationFrame(()=>{const el=$("c-"+id);if(el){el.scrollIntoView({block:"center"});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}})}
+ if(pendingJump){const id=pendingJump;pendingJump=null;if(VIEWS[h]==="v-list")renderList(h==="christmas"?"xmas":h);requestAnimationFrame(()=>{const el=$("c-"+id);if(el){el.scrollIntoView({block:"center"});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}})}
  else window.scrollTo(0,0);
 }
 function jump(id){const it=byId[id];if(!it)return;pendingJump=id;const h=it.cat==='xmas'?'christmas':it.cat;if(location.hash==="#"+h)route();else location.hash=h}
@@ -655,10 +642,8 @@ document.addEventListener('error',e=>{const t=e.target;if(t.classList&&t.classLi
 document.addEventListener('click',e=>{
  const x=e.target.closest('[data-xhs]');if(x){openXhs(byId[x.dataset.xhs],e);return}
  const b=e.target.closest('.been');if(b){const id=b.dataset.id;been[id]=!been[id];if(!been[id])delete been[id];saveBeen();b.setAttribute('aria-pressed',!!been[id]);b.textContent=been[id]?"✓ 已打卡":"标记打卡";return}
- const f=e.target.closest('[data-f]');if(f){tagFilter=f.dataset.f||null;const h=location.hash.slice(1);renderList(h==="christmas"?"xmas":h);return}
- const tg=e.target.closest('.card .chip[data-tag]');if(tg){tagFilter=tg.dataset.tag;const h=location.hash.slice(1);renderList(h==="christmas"?"xmas":h);return}
  const j=e.target.closest('[data-jump]');if(j){e.preventDefault();jump(j.dataset.jump);return}
- const d=e.target.closest('[data-detail]');if(d&&!e.target.closest('a,.been,[data-tag]')){openDetail(d.dataset.detail);return}
+ const d=e.target.closest('[data-detail]');if(d&&!e.target.closest('a,.been')){openDetail(d.dataset.detail);return}
  const p=e.target.closest('#mapSvg .pin,#pinList li');if(p){hi(p.dataset.id);if(e.detail>=1&&p.closest('#pinList')){jump(p.dataset.id)}else if(p.closest('#mapSvg')){jump(p.dataset.id)}return}
  const r=e.target.closest('#sres li[data-id]');if(r){closeS();jump(r.dataset.id);return}
  if(e.target===ov)closeS();

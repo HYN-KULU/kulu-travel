@@ -574,10 +574,12 @@ function renderHome(){
 }
 
 // ---- lists
+const EAT_ORDER=["sonrisa","unico","casaromana","bistrot","blackiron","frame","hivehoney","gadabout","merchant","hygge","onggi","wakaze","giggling","grand","etci","jimmys","karamay","guilin","jiangnan","mrwang","redchina","foodhall","kai","breadhoney","bridge","kayal","bobbys","mowgli"];
 let tagFilter=null;
 function renderList(cat){
  const c=CATS[cat];$("listTitle").textContent=c.name;$("listDesc").textContent=c.desc;
  const its=ITEMS.filter(i=>i.cat===cat);
+ if(cat==="eat")its.sort((a,b)=>EAT_ORDER.indexOf(a.id)-EAT_ORDER.indexOf(b.id));
  const tags=[...new Set(its.flatMap(i=>i.tags))];
  if(tagFilter&&!tags.includes(tagFilter))tagFilter=null;
  $("filters").innerHTML=`<button class="chip ${tagFilter?'':'on'}" data-f="">全部 ${its.length}</button><button class="chip ${tagFilter==='__must'?'on':''}" data-f="__must">强烈推荐</button>`+tags.map(t=>`<button class="chip ${tagFilter===t?'on':''}" data-f="${esc(t)}">${esc(t)}</button>`).join('');

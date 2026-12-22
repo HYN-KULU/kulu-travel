@@ -137,7 +137,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border);border
 <div class="stats" id="stats"></div>
 <div class="alert"><b>今年有变化：</b>Jubilee Square 在 2026 年圣诞季<b>没有溜冰场</b>，改成了有点灯、雪景树和透明冰屋的冬日花园。旧攻略仍可能提到溜冰场。另外，<b>12 月 25、26 日火车停运</b>。</div>
 <h2 class="sec-title">小红书 · 莱村干饭榜</h2>
-<div class="rednote-feature"><div class="rednote-list" id="rednotePicks"></div><a class="rednote-original" href="https://www.rednote.com/zh/discovery/item/68b42acf000000001d0174b8" target="_blank" rel="noopener"><b>灵感来自小红书</b><span>《莱斯特吃喝玩乐合集·吃篇｜Top5必吃餐厅》</span><small>2025-08-31 · 打开原笔记 ↗</small></a></div>
+<div class="rednote-feature"><div class="rednote-list" id="rednotePicks"></div><a class="rednote-original" href="https://www.xiaohongshu.com/search_result?keyword=%E8%8E%B1%E6%96%AF%E7%89%B9%E5%90%83%E5%96%9D%E7%8E%A9%E4%B9%90%E5%90%88%E9%9B%86&source=web_search_result_notes" target="_blank" rel="noopener"><b>灵感来自小红书</b><span>《莱斯特吃喝玩乐合集·吃篇｜Top5必吃餐厅》</span><small>2025-08-31 · 在小红书搜索合集 ↗</small></a></div>
 <h2 class="sec-title">想去哪儿？</h2>
 <div class="cat-grid" id="catGrid"></div>
 <div class="two-col">
@@ -259,7 +259,7 @@ const CATS={
  shop:{name:"去购物",color:"var(--shop)",desc:"维多利亚拱廊逛独立小店，Highcross 买大品牌，Golden Mile 看金饰与纱丽。"},
  xmas:{name:"圣诞季",color:"var(--xmas)",desc:"2026 年 12 月，莱斯特最有圣诞氛围的地方。"}
 };
-const S={council:"https://news.leicester.gov.uk/news-articles/2026/november/get-ready-to-countdown-to-christmas-in-leicester/",nl:"https://www.lovetovisit.com/uk-attractions/n/northern-lights-leicester",cath:"https://eventsunderthestars.com/",kriii:"https://kriii.com/your-visit/opening-times",mus:"https://www.leicestermuseums.org/news/leicester-museums-galleries-christmas-2025-opening-hours/",sq:"https://www.squaremeal.co.uk/restaurants/best/best-restaurants-in-leicester_435",vl:"https://visitleicester.info/shops-market/shopping-in-leicester/",nsc:"https://visitleicester.info/point-of-interest/national-space-centre/",to:"https://www.timeout.com/leicester/things-to-do/best-things-to-do-in-leicester",xhsFood:"https://www.rednote.com/zh/discovery/item/68b42acf000000001d0174b8",xhsFood2:"https://www.rednote.com/zh/discovery/item/6aa900a1000000002902e34e",xhsHive:"https://www.xiaohongshu.com/explore/69ba8087000000001b003695",xhsSonrisa:"https://www.xiaohongshu.com/explore/6716318c0000000024016b69?xsec_token=CBSqupBevdaaRbmYYjZBbm73SR82XP4qSQaDbtqlyPajg=&xsec_source=app_share",xhsCollection:"https://www.xiaohongshu.com/explore/66c37ac5000000001d01a244?xsec_token=CBcjnBZ8gxZVs_tnfqtoCDOv3ebcUmsJ_HxEjRLAwN41A=&xsec_source=app_share",xhsBistrot:"https://www.xiaohongshu.com/explore/6a1dfd440000000035039eb2?xsec_token=CBMYp8OMiKpolGp2iby3nspQLWpNhR7ParmTlWpfP1vO4=&xsec_source=app_share"};
+const S={council:"https://news.leicester.gov.uk/news-articles/2026/november/get-ready-to-countdown-to-christmas-in-leicester/",nl:"https://www.lovetovisit.com/uk-attractions/n/northern-lights-leicester",cath:"https://eventsunderthestars.com/",kriii:"https://kriii.com/your-visit/opening-times",mus:"https://www.leicestermuseums.org/news/leicester-museums-galleries-christmas-2025-opening-hours/",sq:"https://www.squaremeal.co.uk/restaurants/best/best-restaurants-in-leicester_435",vl:"https://visitleicester.info/shops-market/shopping-in-leicester/",nsc:"https://visitleicester.info/point-of-interest/national-space-centre/",to:"https://www.timeout.com/leicester/things-to-do/best-things-to-do-in-leicester",xhsFood:"https://www.rednote.com/zh/discovery/item/68b42acf000000001d0174b8",xhsFood2:"https://www.rednote.com/zh/discovery/item/6aa900a1000000002902e34e",xhsHive:"https://www.xiaohongshu.com/explore/69ba8087000000001b003695",xhsSonrisa:"https://www.xiaohongshu.com/explore/6716318c0000000024016b69",xhsCollection:"https://www.xiaohongshu.com/explore/66c37ac5000000001d01a244",xhsBistrot:"https://www.xiaohongshu.com/explore/6a1dfd440000000035039eb2"};
 
 const ITEMS=[
 // ---- Christmas
@@ -605,14 +605,14 @@ const detailDialog=$("detailDialog");let detailReturn=null;
 function openDetail(id){
  const it=byId[id];if(!it)return;const zh=ZH[id]||[it.name,it.tldr,it.tip,it.tldr],cat=CATS[it.cat];
  detailReturn=document.activeElement;
- const red=it.red||xhsSearch(it),map="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(it.name+", "+it.area+", Leicester");
+ const red=xhsSearch(it),map="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(it.name+", "+it.area+", Leicester");
  $("detailBody").innerHTML=`<div class="detail-cover">${cover(it)}${photo(it)}</div><div class="detail-content">
  <div class="meta"><span class="dot" style="background:${cat.color}"></span>${esc(cat.name)} · ${esc(it.area)}</div>
  <h2 id="detailTitle">${esc(zh[0])}</h2><p class="detail-en">${esc(it.name)}</p><p class="detail-summary">${esc(zh[1])}</p>
  <div class="detail-grid">${it.facts.map(([k,v])=>`<div class="detail-fact"><b>${esc(FACT_ZH[k]||k)}</b>${esc(v)}</div>`).join('')}</div>
  <div class="detail-section"><h3>${it.cat==="eat"?"怎么点、怎么安排":"怎么玩、怎么拍"}</h3><p>${esc(zh[3])}</p></div>
  <div class="rednote-quote"><b>${it.red?"小红书原笔记推荐":"小红书搜索更多实测"}</b><br>${esc(it.red?zh[2]:"打开已填好地点关键词的小红书搜索，查看最新笔记、实拍图与近期评价。")}</div>
- <div class="detail-actions"><a class="action-link red" href="${esc(red)}" target="_blank" rel="noopener">${it.red?"打开小红书原笔记 ↗":"在小红书搜索 ↗"}</a><a class="action-link" href="${map}" target="_blank" rel="noopener">Google 地图 ↗</a><a class="action-link" href="${esc(it.src)}" target="_blank" rel="noopener">营业信息 / 来源 ↗</a></div>
+ <div class="detail-actions"><a class="action-link red" href="${esc(red)}" target="_blank" rel="noopener">在小红书搜索这家店 ↗</a><a class="action-link" href="${map}" target="_blank" rel="noopener">Google 地图 ↗</a><a class="action-link" href="${esc(it.src)}" target="_blank" rel="noopener">营业信息 / 来源 ↗</a></div>
  <p class="detail-disclaimer">小红书内容为旅行者个人体验；地址与营业信息另附来源。节日营业时间请在出发前再次确认。</p></div>`;
  detailDialog.showModal();document.body.style.overflow="hidden";
 }

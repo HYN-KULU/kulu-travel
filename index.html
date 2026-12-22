@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Leicester Atlas</title>
+<title>莱斯特漫游手册 · Leicester Atlas</title>
 <meta name="claude:search" content="A personal travel guide website for a Christmas trip to Leicester, England, laid out like a reading-library site with a sticky top bar, search, category tiles and cards. It lists sights, restaurants, shops and festive spots, with an illustrated night-time hero, a schematic city map and a day-by-day plan. Similar to a travel notebook or city atlas.">
 <style>
 :root{color-scheme:light dark;
@@ -42,9 +42,9 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border);border
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="#home"><span class="brand-mark">◆</span>Leicester<span class="full"> Atlas</span></a>
 <nav id="nav">
-<a href="#home">Home</a><a href="#see">See</a><a href="#eat">Eat</a><a href="#shop">Shop</a><a href="#christmas">Christmas</a><a href="#map">Map</a><a href="#plan">Plan</a>
+<a href="#home">首页</a><a href="#see">逛景点</a><a href="#eat">吃美食</a><a href="#shop">去购物</a><a href="#christmas">圣诞季</a><a href="#map">地图</a><a href="#plan">行程</a>
 </nav>
-<button class="search-btn" id="openSearch" aria-label="Search">⌕ <span class="lbl">Search</span><kbd>/</kbd></button>
+<button class="search-btn" id="openSearch" aria-label="搜索">⌕ <span class="lbl">搜索</span><kbd>/</kbd></button>
 </div></header>
 
 <style>
@@ -101,9 +101,9 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border);border
 <rect width="1200" height="430" fill="url(#snow)"/>
 </svg>
 <div class="hero-copy">
-<h1>Christmas in Leicester</h1>
-<p>A trip notebook for meeting Tutu: what to see, where to eat, where to shop, and where the city feels most like Christmas.</p>
-<span class="when">December 2026 · checked 22 Dec</span>
+<h1>在莱斯特，过圣诞</h1>
+<p>和 Tutu 一起逛莱村：古堡与火箭、咖喱与米粉、独立小店，还有冬夜里最值得看的灯。</p>
+<span class="when">2026 年 12 月 · 12 月 22 日更新 · 加入小红书推荐</span>
 </div>
 </section>
 
@@ -130,15 +130,19 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border);border
 .mini-list .tag{flex:none;font-size:12px;color:var(--text-3);width:72px}
 .alert{background:color-mix(in srgb,var(--xmas) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--xmas) 35%,var(--border));border-radius:var(--radius);padding:14px 18px;margin-top:22px}
 .alert b{color:var(--xmas)}
+.rednote-feature{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:14px}.rednote-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.rednote-pick{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:12px;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s}.rednote-pick:hover{transform:translateY(-2px);border-color:var(--xmas)}.rednote-pick .rank{display:block;color:var(--xmas);font:700 12px var(--mono);letter-spacing:.08em}.rednote-pick b{display:block;margin:5px 0 3px;font-size:15px}.rednote-pick small{color:var(--text-2);line-height:1.45;display:block}.rednote-original{display:flex;flex-direction:column;justify-content:center;padding:16px 18px;border-radius:var(--radius);background:#ff2442;color:#fff}.rednote-original:hover{text-decoration:none;background:#e91f3b}.rednote-original span{margin:5px 0;font-size:13px;line-height:1.5}.rednote-original small{color:#ffe2e7}.rednote-note{display:inline-flex;align-items:center;gap:5px;color:#ff5269;font-size:12px;font-weight:700}.rednote-note:hover{color:#ff2442}
+@media(max-width:900px){.rednote-feature{grid-template-columns:1fr}.rednote-list{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.rednote-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="view" id="v-home">
 <div class="stats" id="stats"></div>
-<div class="alert"><b>Changed this year:</b> there is <b>no ice rink</b> in Jubilee Square for Christmas 2026 — it's a lit-up winter garden with igloos instead. Many blogs and older posts still show the rink. And <b>no trains run on 25 or 26 December</b>.</div>
-<h2 class="sec-title">Categories</h2>
+<div class="alert"><b>今年有变化：</b>Jubilee Square 在 2026 年圣诞季<b>没有溜冰场</b>，改成了有点灯、雪景树和透明冰屋的冬日花园。旧攻略仍可能提到溜冰场。另外，<b>12 月 25、26 日火车停运</b>。</div>
+<h2 class="sec-title">小红书 · 莱村干饭榜</h2>
+<div class="rednote-feature"><div class="rednote-list" id="rednotePicks"></div><a class="rednote-original" href="https://www.rednote.com/zh/discovery/item/68b42acf000000001d0174b8" target="_blank" rel="noopener"><b>灵感来自小红书</b><span>《莱斯特吃喝玩乐合集·吃篇｜Top5必吃餐厅》</span><small>2025-08-31 · 打开原笔记 ↗</small></a></div>
+<h2 class="sec-title">想去哪儿？</h2>
 <div class="cat-grid" id="catGrid"></div>
 <div class="two-col">
-<div><h2 class="sec-title">Top picks with Tutu</h2><ul class="mini-list" id="topPicks"></ul></div>
-<div><h2 class="sec-title">Christmas week watch-outs</h2><ul class="mini-list" id="watch"></ul></div>
+<div><h2 class="sec-title">和 Tutu 的精选清单</h2><ul class="mini-list" id="topPicks"></ul></div>
+<div><h2 class="sec-title">圣诞周避坑提醒</h2><ul class="mini-list" id="watch"></ul></div>
 </div>
 </section>
 
@@ -149,7 +153,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border);border
 .chip.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 button.chip{min-height:32px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
-.card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .12s,border-color .12s}
+.card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .12s,border-color .12s;cursor:pointer}
 .card:hover{transform:translateY(-2px);border-color:var(--accent)}
 .card.flash{border-color:var(--xmas);box-shadow:0 0 0 3px color-mix(in srgb,var(--xmas) 30%,transparent)}
 .cover{aspect-ratio:16/7;border-bottom:1px solid var(--border);display:block}
@@ -158,7 +162,7 @@ button.chip{min-height:32px}
 .credit{position:absolute;right:6px;bottom:5px;font-size:11px;background:rgba(0,0,0,.55);color:#fff;padding:1px 7px;border-radius:999px;display:none;z-index:2}.cover.ok .credit{display:block}.credit:hover{color:#fff}
 .card-body{padding:14px 16px 14px;display:flex;flex-direction:column;flex:1}
 .meta{font-size:12.5px;color:var(--text-2);margin-bottom:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.card h3{margin:0 0 6px;font-size:18px;line-height:1.3}
+.card h3{margin:0;font-size:18px;line-height:1.3}.en-name{font-size:12px;color:var(--text-3);margin:2px 0 8px}
 .tldr{font-size:14px;margin:0 0 10px}
 .facts{font-size:13px;color:var(--text-2);margin:0 0 8px;padding:0;list-style:none}
 .facts li{padding:2px 0}.facts b{color:var(--text);font-weight:600}
@@ -167,6 +171,7 @@ button.chip{min-height:32px}
 .status{font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--border);color:var(--text-2)}
 .status.must{color:var(--xmas);border-color:color-mix(in srgb,var(--xmas) 50%,var(--border))}
 .been{margin-left:auto;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:3px 10px;cursor:pointer;font-size:12.5px;min-height:32px}
+.details-btn{border:0;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:12.5px;min-height:32px;font-weight:600}.details-btn:hover{text-decoration:none;filter:brightness(.97)}
 .been[aria-pressed=true]{background:#e7f6ec;color:#0f7b2a;border-color:#9fd6ac}
 :root[data-theme=dark] .been[aria-pressed=true]{background:#173322;color:#8fdca5;border-color:#2e6b42}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .been[aria-pressed=true]{background:#173322;color:#8fdca5;border-color:#2e6b42}}
@@ -257,18 +262,23 @@ Photos are freely licensed images from Wikimedia Commons, credited on each card;
 .sres li.sel{background:var(--accent-soft)}.sres small{color:var(--text-3)}
 </style>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Search">
-<div class="sbox"><input id="q" type="search" placeholder="Search places, food, shops… (try: tea, curry, lights)" autocomplete="off"><ul class="sres" id="sres"></ul></div>
+<div class="sbox"><input id="q" type="search" placeholder="搜景点、美食、小店…（试试：米粉、咖喱、圣诞灯）" autocomplete="off"><ul class="sres" id="sres"></ul></div>
 </div>
+
+<style>
+.detail-dialog{width:min(760px,calc(100% - 28px));max-height:88vh;padding:0;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.35);overflow:auto}.detail-dialog::backdrop{background:rgba(8,15,25,.62);backdrop-filter:blur(4px)}.detail-close{position:sticky;float:right;top:12px;margin:12px 12px -52px 0;z-index:3;width:36px;height:36px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(12,18,28,.65);color:#fff;font-size:22px;cursor:pointer}.detail-cover{aspect-ratio:16/7;position:relative;overflow:hidden;background:var(--surface-2)}.detail-cover svg{width:100%;height:100%;display:block}.detail-cover .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.detail-cover.ok .ph{opacity:1}.detail-content{padding:22px 26px 26px}.detail-content h2{font-size:28px;line-height:1.25;margin:6px 0 2px}.detail-en{color:var(--text-3);margin:0 0 16px}.detail-summary{font-size:16px;line-height:1.8;margin:0 0 18px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}.detail-fact{background:var(--surface-2);padding:10px 12px;border-radius:8px;font-size:13.5px}.detail-fact b{display:block;color:var(--text-2);font-size:12px;margin-bottom:2px}.detail-section{border-top:1px solid var(--border);padding-top:16px;margin-top:16px}.detail-section h3{font-size:15px;margin:0 0 7px}.detail-section p{margin:0;line-height:1.8;color:var(--text-2)}.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.action-link{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:8px;border:1px solid var(--border);color:var(--text);font-weight:600;font-size:13.5px}.action-link:hover{text-decoration:none;border-color:var(--accent)}.action-link.red{background:#ff2442;border-color:#ff2442;color:#fff}.rednote-quote{margin-top:14px;padding:13px 15px;border-left:3px solid #ff2442;background:color-mix(in srgb,#ff2442 6%,var(--surface));font-size:13.5px;line-height:1.75}.rednote-quote b{color:#ff2442}.detail-disclaimer{font-size:12px;color:var(--text-3);margin-top:16px}@media(max-width:560px){.detail-content{padding:18px}.detail-grid{grid-template-columns:1fr}.detail-content h2{font-size:24px}}
+</style>
+<dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle"><button class="detail-close" id="closeDetail" aria-label="关闭详情">×</button><div id="detailBody"></div></dialog>
 
 <script>
 {
 const CATS={
- see:{name:"See & do",color:"var(--see)",desc:"Kings, Romans, rockets and parks — history-heavy and mostly free."},
- eat:{name:"Eat & drink",color:"var(--eat)",desc:"Leicester's Indian food is the headline; plus tea rooms, brunch and Chinese comfort food."},
- shop:{name:"Shops",color:"var(--shop)",desc:"Victorian lanes and arcades for independents, Highcross for big brands, the Golden Mile for gold and saris."},
- xmas:{name:"Christmas vibe",color:"var(--xmas)",desc:"Where the city feels most festive in late December 2026."}
+ see:{name:"逛景点",color:"var(--see)",desc:"国王、罗马遗迹、火箭与公园——历史浓度很高，而且不少地方免费。"},
+ eat:{name:"吃美食",color:"var(--eat)",desc:"印度菜是莱斯特招牌，也收录小红书推荐的江浙菜、日料、米粉和聚餐好去处。"},
+ shop:{name:"去购物",color:"var(--shop)",desc:"维多利亚拱廊逛独立小店，Highcross 买大品牌，Golden Mile 看金饰与纱丽。"},
+ xmas:{name:"圣诞季",color:"var(--xmas)",desc:"2026 年 12 月，莱斯特最有圣诞氛围的地方。"}
 };
-const S={council:"https://news.leicester.gov.uk/news-articles/2026/november/get-ready-to-countdown-to-christmas-in-leicester/",nl:"https://www.lovetovisit.com/uk-attractions/n/northern-lights-leicester",cath:"https://eventsunderthestars.com/",kriii:"https://kriii.com/your-visit/opening-times",mus:"https://www.leicestermuseums.org/news/leicester-museums-galleries-christmas-2025-opening-hours/",sq:"https://www.squaremeal.co.uk/restaurants/best/best-restaurants-in-leicester_435",vl:"https://visitleicester.info/shops-market/shopping-in-leicester/",nsc:"https://visitleicester.info/point-of-interest/national-space-centre/",to:"https://www.timeout.com/leicester/things-to-do/best-things-to-do-in-leicester"};
+const S={council:"https://news.leicester.gov.uk/news-articles/2026/november/get-ready-to-countdown-to-christmas-in-leicester/",nl:"https://www.lovetovisit.com/uk-attractions/n/northern-lights-leicester",cath:"https://eventsunderthestars.com/",kriii:"https://kriii.com/your-visit/opening-times",mus:"https://www.leicestermuseums.org/news/leicester-museums-galleries-christmas-2025-opening-hours/",sq:"https://www.squaremeal.co.uk/restaurants/best/best-restaurants-in-leicester_435",vl:"https://visitleicester.info/shops-market/shopping-in-leicester/",nsc:"https://visitleicester.info/point-of-interest/national-space-centre/",to:"https://www.timeout.com/leicester/things-to-do/best-things-to-do-in-leicester",xhsFood:"https://www.rednote.com/zh/discovery/item/68b42acf000000001d0174b8",xhsFood2:"https://www.rednote.com/zh/discovery/item/6aa900a1000000002902e34e"};
 
 const ITEMS=[
 // ---- Christmas
@@ -354,6 +364,21 @@ const ITEMS=[
 {id:"foodhall",cat:"eat",kind:"pie",name:"Leicester Market Food Hall",area:"Green Dragon Square",status:"nice",
  tldr:"Try the local specialities: a Melton Mowbray pork pie and Red Leicester cheese, plus butchers, bakers and deli stalls.",
  facts:[["Hours","Mon–Sat 8–5; closed bank holidays"]],tip:"Good for a picnic for Bradgate Park, or edible souvenirs.",x:56,y:60,src:"https://www.leicester.gov.uk/markets",tags:["market","local food","pork pie","cheese"]},
+{id:"jiangnan",cat:"eat",kind:"hotpot",name:"Spring Jiangnan",area:"88 Welford Road, LE2 7AB",status:"must",red:S.xhsFood,
+ tldr:"Xiaohongshu's number-one Leicester pick: comforting Jiangnan home-style Chinese cooking and plenty of dishes to share.",
+ facts:[["Cuisine","Shanghai & Jiangnan home-style dishes"],["Good for","A proper Chinese dinner with friends"]],tip:"The original note recommends the classic home-style dishes; a second note mentions salted egg-yolk chicken wings.",x:65,y:77,src:"https://www.fantuanorder.com/zh-CN/store/spring-jiangnan/gb-578",tags:["chinese","jiangnan","dinner","小红书"]},
+{id:"wakaze",cat:"eat",kind:"fine",name:"Wakaze",area:"74 High Street, LE1 5YP",status:"must",red:S.xhsFood,
+ tldr:"A Xiaohongshu favourite for Japanese food: salmon sashimi, sushi, bento and crispy small plates.",
+ facts:[["Cuisine","Japanese · sushi · sashimi"],["Good for","Lunch or a relaxed dinner"]],tip:"The original note especially recommends takoyaki and fried chicken alongside the sashimi.",x:56,y:48,src:"https://independentleicester.co.uk/2024/04/26/taste-the-world-in-leicester/",tags:["japanese","sushi","sashimi","小红书"]},
+{id:"etci",cat:"eat",kind:"curry",name:"Etci Baba",area:"62A London Road, LE2 0QD",status:"must",red:S.xhsFood,
+ tldr:"Turkish charcoal grill picked as a group-dinner favourite on Xiaohongshu, with lamb chops as the standout order.",
+ facts:[["Cuisine","Turkish charcoal grill · halal"],["Good for","Sharing a feast with friends"]],tip:"Go hungry and order a mixed grill for the table; the original note highlights the lamb chops.",x:66,y:66,src:"https://www.etcibaba.co.uk/menu/",tags:["turkish","bbq","halal","group dinner","小红书"]},
+{id:"guilin",cat:"eat",kind:"hotpot",name:"Guilin Street Food 桂林粉坊",area:"Unit 3–4 Leicester Food Hall, LE1 5HB",status:"must",red:S.xhsFood,
+ tldr:"A budget-friendly rice-noodle fix from the Xiaohongshu list: springy noodles and deeply flavoured toppings.",
+ facts:[["Cuisine","Guilin rice noodles & Chinese street food"],["Order","Try 肥肠粉 or 老友粉"]],tip:"Two liang is enough for a smaller appetite. Easy to combine with a browse around Leicester Market.",x:58,y:61,src:"https://www.fantuanorder.com/zh-CN/store/guilin-street-food/gb-509",tags:["chinese","noodles","cheap","lunch","小红书"]},
+{id:"jimmys",cat:"eat",kind:"curry",name:"Jimmy's Killer Prawns",area:"121–123 London Road, LE2 0QT",status:"nice",red:S.xhsFood,
+ tldr:"Saucy, easy-to-peel prawns and generous seafood platters, recommended on Xiaohongshu for a group feast.",
+ facts:[["Cuisine","Prawns & seafood"],["Good for","Three or more people sharing"]],tip:"The prawn-and-crab platter works out well for a group. Expect bold sauce and messy fingers.",x:70,y:73,src:"https://just-halal.co.uk/places/jimmys-killer-prawns-leicester-london-road",tags:["seafood","prawns","group dinner","小红书"]},
 
 // ---- Shop
 {id:"lanes",cat:"shop",kind:"arcade",name:"The Lanes & Victorian arcades",area:"Old Town, south of High Street",status:"must",
@@ -382,7 +407,7 @@ const ITEMS=[
  facts:[["Getting there","About 30 min walk south-east, or a short bus"]],tip:"A slower, local-feeling afternoon.",x:72,y:90,src:"https://ie.hotels.com/see/go/england/best-shopping-leicester",tags:["independent","homeware","cafes"]}
 ];
 
-const WATCH=[["25 Dec","No trains anywhere; stations closed. Most shops, museums and restaurants shut."],["26 Dec","Still no trains. Travel on the 24th (trains finish early) or from the 27th."],["24–26 Dec","King Richard III Centre closed; also 31 Dec and 1 Jan."],["Ice rink","None this year — Jubilee Square is a winter garden."],["Book ahead","Northern Lights (timed entry), restaurants for Christmas week, shows."],["Daylight","Sunset is before 4pm — plan museums for the morning and lights for evenings."]];
+const WATCH=[["12月25日","火车停运、车站关闭；大部分商店、博物馆和餐厅休息。"],["12月26日","火车仍然停运；尽量在 24 日提前抵达，或 27 日再出行。"],["24–26日","理查三世游客中心闭馆；31 日和 1 月 1 日也闭馆。"],["溜冰场","今年没有——Jubilee Square 已改成冬日花园。"],["提前预订","Northern Lights 分时段门票、圣诞周餐厅和演出。"],["日照很短","下午 4 点前就日落：上午逛博物馆，天黑后看灯。"]];
 
 const TOP=["northern","stars","market","kriii","kayal","bobbys","lanes","space"];
 
@@ -405,6 +430,47 @@ const CAL=[
 ];
 
 const PHOTOS={"tree": {"f": "Leicester Clock Tower wide view.jpg", "by": "NotFromUtrecht"}, "stars": {"f": "Leicester Cathedral exterior.jpg", "by": "Peter from Lincoln, CC BY 2.0"}, "cathedral": {"f": "Leicester Cathedral (26781284551).jpg", "by": "Jules & Jenny"}, "shows": {"f": "Curve Leicester full panorama.jpg", "by": ""}, "goldenlights": {"f": "Streets with festive lighting, Diwali Leicester - Belgrave Road England 2009.jpg", "by": "Matt Preston"}, "kriii": {"f": "King Richard III Visitor Centre - geograph.org.uk - 4203122.jpg", "by": "geograph.org.uk"}, "guildhall": {"f": "Leicester Guildhall.jpg", "by": ""}, "newarke": {"f": "Newarke Houses Museum Leicester.JPG", "by": "NotFromUtrecht"}, "jewry": {"f": "Jewry Wall and St Nicholas.jpg", "by": "NotFromUtrecht"}, "newwalk": {"f": "New Walk Museum main entrance.jpg", "by": "NotFromUtrecht"}, "space": {"f": "National Space Centre, Leicester.jpg", "by": ""}, "abbey": {"f": "Leicester Abbey nave and cloister.jpg", "by": "NotFromUtrecht"}, "bradgate": {"f": "Old John Bradgate Park.jpg", "by": "Duncan Harris"}, "bobbys": {"f": "Bobby’s, Belgrave Road, Golden Mile, Belgrave.jpg", "by": ""}, "lanes": {"f": "The Lanes, Leicester.jpg", "by": "NotFromUtrecht"}, "stmartins": {"f": "Silver Arcade Leicester.jpg", "by": "NotFromUtrecht"}, "highcross": {"f": "Highcross Leicester.jpg", "by": ""}, "market2": {"f": "Leicester Market 2009.jpg", "by": ""}, "golden": {"f": "The Golden Mile, Leicester - geograph.org.uk - 39485.jpg", "by": "Kate Jewell"}};
+const ZH={
+market:["莱斯特圣诞集市","沿着高街排开的木屋市集，有手作礼物、帽子围巾、软糖和热饮，适合边逛边吃。","下午 4 点左右天刚暗时去，灯光最好看；一路走到钟楼圣诞树。","从 Gallowtree Gate 慢慢逛到 High Street，不必专程留很久，和钟楼、市政厅广场排在同一个傍晚最顺路。"],
+tree:["钟楼圣诞树与城市灯饰","44 英尺高的圣诞树、约 20 条街的灯饰，以及亮灯的市政厅，是市中心最经典的圣诞画面。","市政厅广场喷泉旁更适合拍人像，从钟楼步行约 3 分钟。","建议日落前 20 分钟到钟楼，先拍蓝调时刻，再等整片街灯亮起。免费、无需预约。"],
+jubilee:["Jubilee Square 冬日花园","2026 年新换的圣诞布置：灯串、雪景树和能坐下休息的透明冰屋，热闹周末还有现场表演。","逛完 Highcross 后顺路来，接着步行去大教堂。","今年没有溜冰场。这里适合短暂停留、拍照和暖身，不需要按大型主题乐园预留时间。"],
+northern:["Abbey Park 北极光灯光步道","超过 1 公里的沉浸式灯光路线，2026 年首次亮相，12 个灯光区域之外还有美食和游乐设施。","按预约时段提前到，园内预留约 2 小时；公园没有活动停车场。","这是今年最适合两个人一起去的圣诞项目。穿防水好走的鞋，先吃晚饭再入场，结束后打车回市中心更省事。"],
+stars:["大教堂星光装置 Light of Stars","手工制作的星星挂满大教堂内部，音乐、烛光与古老石柱构成很安静的圣诞体验。","先看活动日历，普通参观与付费音乐会是不同入场方式。","和理查三世游客中心安排在一起。白天看历史，天黑后再进大教堂看星星，拍照时保持安静。"],
+shows:["圣诞音乐剧与舞台剧","Curve 的《查理和巧克力工厂》、De Montfort Hall 的《美女与野兽》，都是冬夜现成的约会节目。","先核对演出日期与时长，再订附近餐厅；热门场次提前买。","Curve 离火车站和 Kayal 都很近，适合‘南印度菜＋音乐剧’的一晚组合。"],
+goldenlights:["Golden Mile 圣诞灯饰","Belgrave Road 不只在排灯节亮灯，圣诞季也有街灯和浓厚的南亚生活气息。","和 Bobby's 晚餐一起安排，市中心步行约 20 分钟，也可坐公交或打车。","这里更适合感受街区与吃饭，不必期待大型灯光秀；顺路买印度甜点带回去。"],
+kriii:["理查三世游客中心","在发现理查三世遗骸的原址上，讲清停车场考古、身世争议与遗骸重葬的全过程。","网上订票通常更便宜，预留约 2–2.5 小时；留意圣诞闭馆日。","先看展览，再去正对面的大教堂看理查三世墓，故事会完整很多。历史爱好者在莱斯特的首选。"],
+cathedral:["莱斯特大教堂","理查三世在 2015 年重葬于此；圣诞季还能同时看到 Light of Stars 星光装置。","参观采用捐赠制，和 Guildhall、游客中心放在同一个步行路线里。","教堂不大，但墓葬、木雕和圣诞星光值得慢慢看。礼拜与活动期间请尊重现场安排。"],
+guildhall:["莱斯特市政厅旧址 Guildhall","约 600 年历史的木构架大厅，黑白木梁、旧法庭与大堂都很有中世纪感，而且免费。","规模不大，留 30–45 分钟即可；圣诞周按往年规律有多日闭馆。","从大教堂走过来只要几分钟。木梁大厅是重点，遇到圣诞手作市集可以一起逛。"],
+newarke:["Newarke Houses 博物馆","两座老宅里的免费城市博物馆，一战壕沟和复原老店铺最有记忆点。","靠近德蒙福特大学，天气好时顺便走走后花园。","适合喜欢生活史而不是只看大件文物的人，和 Jewry Wall 排在同一段步行路线。"],
+jewry:["Jewry Wall 罗马遗迹","英国现存最大的罗马公共建筑墙体之一，旁边还能看到古罗马浴场遗址。","在大教堂以西约 5 分钟，去 Newarke 的路上顺路看。","先读现场说明，再找浴场与墙体的对应关系；对古罗马感兴趣会比单纯打卡更有意思。"],
+newwalk:["New Walk 与莱斯特博物馆","沿乔治亚时期的林荫步道走到免费市立博物馆，楼下看恐龙化石，楼上看艺术。","离火车站近，适合抵达或离开前的轻松一站。","New Walk 本身就是体验的一部分，不必只在博物馆门口拍照。雨天可把更多时间留给室内。"],
+space:["英国国家太空中心","透明火箭塔里竖着真正的火箭，六个互动展区和英国大型天象馆，成年人也不会觉得幼稚。","至少留半天，入场后先确认天象馆场次；位置在城北，公交或打车更方便。","火箭塔和天象馆是两大重点。圣诞季先查闭馆日，别把项目卡在 24–26 日。"],
+abbey:["Abbey Park 修道院公园","河边大公园里有莱斯特修道院遗址，白天清静，圣诞季入夜后变成灯光步道场地。","白天散步和夜间灯光活动分开安排，票只针对夜间活动。","如果已经买了 Northern Lights，可提前一点到，趁天没黑先看修道院遗迹与河景。"],
+bradgate:["Bradgate Park 小鹿公园","鹿群、荒原、古树与 Old John 石塔，是莱斯特近郊最有自然感的半日出走路线。","冬季穿防滑鞋并和鹿保持距离；圣诞周公交有限，出发前核对返程。","从入口沿河谷慢走，再上坡看 Old John。不要投喂或追逐鹿群，长焦拍照更安全。"],
+kayal:["Kayal 南印度餐厅","莱斯特口碑很高的喀拉拉邦料理，椰子、香料和海鲜风味与常见北印度咖喱很不一样。","圣诞周提前订位；靠近火车站与 Curve，适合演出前晚餐。","第一次来可从南印度拼盘、咖喱鱼和脆鸭 samosa 里选，份量与辣度直接问店员。"],
+bobbys:["Bobby's 印度素食","Golden Mile 老牌素食餐厅，从街头小吃到传统 thali 都有，适合一次尝很多口味。","纯素食；和 Golden Mile 灯饰、金饰店及甜品店一起逛。","thali 适合选择困难，想更有本地感可加一份印度甜点。饭点热闹，留一点等位时间。"],
+mowgli:["Mowgli 印度街头小吃","老城里的印度小盘菜，位置紧挨大教堂和 Lanes，逛街中途吃一顿很轻松。","不想吃正式大餐时来，几样小盘分享比单点主菜有趣。","把午餐、理查三世游客中心和 St Martin's Square 串起来，全程步行。"],
+bridge:["Mrs Bridge's 英式茶室","藏在 Loseby Lane 的传统小茶室，司康、凝脂奶油和一壶热茶是逛街后的经典休息。","店面不大，周末做好短暂等位准备。","点下午茶组合分享，再继续逛维多利亚拱廊；更适合慢坐，不适合赶时间。"],
+kai:["KAI 早午餐","St Martin's Square 人气 brunch，松饼、牛油果吐司和蛋类早餐都适合开启老城一天。","圣诞周尽量早去，避开晚起的排队高峰。","先吃 KAI，再步行去理查三世游客中心，是 Day 1 最省力的开场。"],
+breadhoney:["Bread and Honey 咖啡早午餐","King Street 独立咖啡馆，餐点现做，氛围比市中心连锁店安静。","主要在工作日白天营业，假期务必先核对时间。","和 New Walk 博物馆顺路，适合慢慢吃早餐、喝咖啡，再去散步。"],
+grand:["O.W at The Grand","The Grand Hotel 里更有仪式感的晚餐选择，适合把圣诞周的一晚留给正式聚餐。","通过 OpenTable 或酒店渠道确认菜单、着装与节日营业时间。","位置在 Granby Street，和 Curve 演出或火车站抵达都能方便衔接。"],
+mrwang:["王贵仁砂锅麻辣烫","自选食材和辣度，按称重计价；冷天想吃一口熟悉的热辣味道时很直接。","离 Highcross 和 Jubilee Square 约 2 分钟，适合逛街后吃。","除麻辣烫外也可看麻辣拌、砂锅和肉夹馍；两个人拿菜时先控制份量，称重容易超预期。"],
+redchina:["Red China 中餐厅","London Road 上受学生欢迎的中餐厅，适合多人点几样经典菜一起吃。","从火车站往东南步行可达，聚餐前确认节日营业时间。","可参考评价里常见的辣鸭炒面和糖醋鱼；想吃家常中餐时，也对比小红书推荐的江南春。"],
+foodhall:["Leicester Market Food Hall","在室内美食大厅找 Melton Mowbray 猪肉派和 Red Leicester 奶酪，也有烘焙与熟食摊位。","周一到周六白天去，银行假日通常休息。","桂林粉坊也在美食大厅，可以一顿同时尝本地小吃与中餐；买猪肉派和奶酪当手信。"],
+jiangnan:["江南春 · 上海本帮菜","小红书莱斯特美食榜第 1 名，主打家常江浙味道，菜品丰富，适合留学在外想解馋的一餐。","小红书另一篇实测提到咸蛋黄鸡翅；多人去更方便多尝几道。","地址在 Welford Road，适合专门安排一顿正餐。原笔记强调‘家常中餐’，点经典菜、搭配蔬菜与主食分享。"],
+wakaze:["Wakaze 日式料理","小红书推荐的三文鱼刺身、寿司和日式小菜，High Street 位置也方便安排进市中心路线。","原笔记特别点名章鱼小丸子和炸鸡；想清淡些可选刺身与便当。","入选 2025 年英国亚洲餐厅奖项相关提名。午晚餐都合适，生鱼与热食搭配更容易照顾不同口味。"],
+etci:["Etci Baba 土耳其炭烤","小红书眼里的朋友聚餐首选，炭火烤肉有气氛，羊排是原笔记明确推荐的菜。","人多点烤肉拼盘更高效；餐厅提供清真食品，特殊饮食要求下单前再确认。","在 London Road，离火车站不远。适合把这里当作多人庆祝或正式聚餐，不必赶时间。"],
+guilin:["桂林粉坊","小红书推荐的实惠解馋米粉：米粉劲道、肉料入味，肥肠粉和老友粉都很有特色。","原笔记提醒饭量小点二两就够；第一次可直接按推荐口味点。","就在 Leicester Food Hall，适合午餐或逛市场时快速吃一顿。想多尝口味可两人分不同粉，再留胃口给市场小吃。"],
+jimmys:["Jimmy's Killer Prawns 大虾","小红书推荐的酱香山珍海味聚餐，开背虾好剥，虾蟹拼盘适合三五好友分享。","拼盘多人点更划算；酱汁浓郁，吃之前别穿太浅色衣服。","在 London Road。把重点放在虾和海鲜上，按人数选拼盘，比每个人单点更容易分享。"],
+lanes:["The Lanes 与维多利亚拱廊","鹅卵石小巷连接 Royal、Odeon、Malcolm、Silver 等拱廊，古着、唱片和独立礼物店很集中。","留 1–2 小时慢慢逛，中途去 Mrs Bridge's 喝茶。","适合挑不容易撞款的礼物。巷弄本身也好看，雨天可在拱廊和茶室之间切换。"],
+stmartins:["St Martin's Square 独立小店","大教堂旁的小庭院，咖啡店、酒吧与独立品牌围在一起，还有零浪费补充装商店 NADA。","和理查三世游客中心、KAI 一起安排，不必单独跨城前往。","适合午后慢逛；从 Silver Street 或 Cank Street 进入，顺便探索周边小巷。"],
+highcross:["Highcross 购物中心","约百家店铺，包括 John Lewis、Zara 和 Apple，也有餐厅与电影院，雨天最实用。","圣诞周营业时间变化大；Boxing Day 折扣是英国传统，但 26 日火车停运。","有明确品牌清单时效率最高；逛完从 Jubilee Square 出来看冰屋灯饰。"],
+market2:["Leicester Market 莱斯特市场","有 800 多年历史的露天市场，蔬果、日杂和便宜小物与室内 Food Hall 相邻。","周一至周六白天开放，和 Lanes 一起逛。","市场更偏本地日常生活，不是专门打造的景点；顺便吃桂林粉坊或买本地奶酪更合适。"],
+golden:["Golden Mile 黄金一英里","Belgrave Road 的南亚商业街，金饰、纱丽、香料与印度甜品店密集。","从市中心向北步行约 10–20 分钟，和 Bobby's 一起安排。","印度甜品适合带回去分享；挑选金饰和纱丽则要多比较几家，留出充裕时间。"],
+haymarket:["Haymarket 购物中心","钟楼旁的老牌商场，以日常品牌为主，位置就在圣诞市集动线上。","更适合补货与顺路逛，不必专门留半天。","从钟楼顺路进入即可，重点仍是周边高街和圣诞灯饰。"],
+fosse:["Fosse Park 购物公园","市郊大型购物公园，把众多高街品牌和美食大厅集中在一处，适合目标明确的采购。","公交或开车约 20 分钟，圣诞周先确认返程交通。","只有想逛特定品牌或需要集中采购时再排进三天行程。"],
+stoneygate:["Stoneygate 独立街区","绿树成荫的城南街区，精品店、咖啡馆和酒吧更有本地生活感，家居店 Pomponette 是亮点。","市中心步行约 30 分钟，短途公交更省力。","如果已经逛完老城，这里适合作为慢节奏下午；不赶时间、没有购物任务时最舒服。"]
+};
 const byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -453,29 +519,32 @@ const saveBeen=()=>{try{localStorage.setItem("la-been",JSON.stringify(been))}cat
 const fp=f=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f.replace(/ /g,"_"))+"?width=800";
 const fpage=f=>"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f.replace(/ /g,"_"));
 function photo(it){const p=PHOTOS[it.id];if(!p)return "";return `<img class="ph" src="${fp(p.f)}" alt="Photo: ${esc(it.name)}" loading="lazy" referrerpolicy="no-referrer"><a class="credit" href="${fpage(p.f)}" target="_blank" rel="noopener">Photo: ${esc(p.by||"Wikimedia Commons")} · Wikimedia Commons</a>`}
+const FACT_ZH={When:"时间",Cost:"费用",Note:"注意",Time:"游玩时长",Tickets:"门票",Closed:"闭馆",Hours:"开放时间",Christmas:"圣诞安排","Getting there":"交通",Price:"价格",Diet:"饮食","Good for":"适合",Booking:"预订",Includes:"推荐店铺","Best for":"亮点"};
+const xhsSearch=it=>"https://www.xiaohongshu.com/search_result?keyword="+encodeURIComponent("莱斯特 "+(ZH[it.id]?.[0]||it.name))+"&source=web_search_result_notes";
 function card(it){
- const cat=CATS[it.cat];
- return `<article class="card" id="c-${it.id}">
+ const cat=CATS[it.cat],zh=ZH[it.id]||[it.name,it.tldr,it.tip,it.tldr];
+ return `<article class="card" id="c-${it.id}" data-detail="${it.id}" tabindex="0" aria-label="查看${esc(zh[0])}详情">
  <span class="cover">${cover(it)}${photo(it)}</span>
  <div class="card-body">
  <div class="meta"><span class="dot" style="background:${cat.color}"></span>${esc(cat.name)} · ${esc(it.area)}</div>
- <h3>${esc(it.name)}</h3>
- <p class="tldr">${esc(it.tldr)}</p>
- <ul class="facts">${it.facts.map(([k,v])=>`<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul>
- <p class="tip">${esc(it.tip)}</p>
- <div class="foot">${it.tags.slice(0,3).map(t=>`<span class="chip" data-tag="${esc(t)}">${esc(t)}</span>`).join('')}
- <span class="status ${it.status}">${it.status==="must"?"Must-do":"If time"}</span>
- <a href="${esc(it.src)}" target="_blank" rel="noopener">source</a>
- <button class="been" data-id="${it.id}" aria-pressed="${!!been[it.id]}">${been[it.id]?"✓ Been":"Been there?"}</button></div>
+ <h3>${esc(zh[0])}</h3><p class="en-name">${esc(it.name)}</p>
+ <p class="tldr">${esc(zh[1])}</p>
+ <ul class="facts">${it.facts.slice(0,2).map(([k,v])=>`<li><b>${esc(FACT_ZH[k]||k)}:</b> ${esc(v)}</li>`).join('')}</ul>
+ <p class="tip">${esc(zh[2])}</p>
+ <div class="foot">${it.tags.slice(0,2).map(t=>`<span class="chip" data-tag="${esc(t)}">${esc(t)}</span>`).join('')}
+ <span class="status ${it.status}">${it.status==="must"?"强烈推荐":"有时间再去"}</span>
+ <button class="details-btn" data-detail="${it.id}">查看详情 →</button>
+ <button class="been" data-id="${it.id}" aria-pressed="${!!been[it.id]}">${been[it.id]?"✓ 已打卡":"标记打卡"}</button></div>
  </div></article>`;
 }
 
 // ---- home
 function renderHome(){
  const n=c=>ITEMS.filter(i=>i.cat===c).length;
- $("stats").innerHTML=[["see","places to see"],["eat","places to eat"],["shop","shopping spots"],["christmas","festive spots","xmas"]].map(([h,l,c])=>`<a href="#${h}"><b>${n(c||h)}</b><span>${l}</span></a>`).join('');
- $("catGrid").innerHTML=Object.entries(CATS).map(([k,c])=>{const its=ITEMS.filter(i=>i.cat===k);const h=k==="xmas"?"christmas":k;return `<a class="cat-tile" href="#${h}"><div class="cat-tile-head"><span class="dot" style="background:${c.color}"></span><h3>${c.name}</h3><span class="count">${its.length}</span></div><p>${c.desc}</p><ul>${its.filter(i=>i.status==="must").slice(0,4).map(i=>`<li>${esc(i.name)}</li>`).join('')}</ul></a>`}).join('');
- $("topPicks").innerHTML=TOP.map(id=>{const i=byId[id];return `<li><span class="tag"><span class="dot" style="background:${CATS[i.cat].color}"></span> ${CATS[i.cat].name.split(' ')[0]}</span><a href="#${i.cat==='xmas'?'christmas':i.cat}" data-jump="${i.id}">${esc(i.name)}</a></li>`}).join('');
+ $("stats").innerHTML=[["see","个景点"],["eat","家餐厅"],["shop","个购物地"],["christmas","处圣诞氛围","xmas"]].map(([h,l,c])=>`<a href="#${h}"><b>${n(c||h)}</b><span>${l}</span></a>`).join('');
+ $("rednotePicks").innerHTML=["jiangnan","wakaze","etci","guilin","jimmys"].map((id,k)=>{const i=byId[id],zh=ZH[id];return `<button class="rednote-pick" data-detail="${id}"><span class="rank">TOP ${k+1} · 小红书</span><b>${esc(zh[0])}</b><small>${esc(zh[1].split("，").slice(0,2).join("，"))}</small></button>`}).join('');
+ $("catGrid").innerHTML=Object.entries(CATS).map(([k,c])=>{const its=ITEMS.filter(i=>i.cat===k);const h=k==="xmas"?"christmas":k;return `<a class="cat-tile" href="#${h}"><div class="cat-tile-head"><span class="dot" style="background:${c.color}"></span><h3>${c.name}</h3><span class="count">${its.length}</span></div><p>${c.desc}</p><ul>${its.filter(i=>i.status==="must").slice(0,4).map(i=>`<li>${esc(ZH[i.id][0])}</li>`).join('')}</ul></a>`}).join('');
+ $("topPicks").innerHTML=TOP.map(id=>{const i=byId[id];return `<li><span class="tag"><span class="dot" style="background:${CATS[i.cat].color}"></span> ${CATS[i.cat].name}</span><a href="#${i.cat==='xmas'?'christmas':i.cat}" data-jump="${i.id}">${esc(ZH[i.id][0])}</a></li>`}).join('');
  $("watch").innerHTML=WATCH.map(([a,b])=>`<li><span class="tag">${a}</span><span>${b}</span></li>`).join('');
 }
 
@@ -486,7 +555,7 @@ function renderList(cat){
  const its=ITEMS.filter(i=>i.cat===cat);
  const tags=[...new Set(its.flatMap(i=>i.tags))];
  if(tagFilter&&!tags.includes(tagFilter))tagFilter=null;
- $("filters").innerHTML=`<button class="chip ${tagFilter?'':'on'}" data-f="">All ${its.length}</button><button class="chip ${tagFilter==='__must'?'on':''}" data-f="__must">Must-do</button>`+tags.map(t=>`<button class="chip ${tagFilter===t?'on':''}" data-f="${esc(t)}">${esc(t)}</button>`).join('');
+ $("filters").innerHTML=`<button class="chip ${tagFilter?'':'on'}" data-f="">全部 ${its.length}</button><button class="chip ${tagFilter==='__must'?'on':''}" data-f="__must">强烈推荐</button>`+tags.map(t=>`<button class="chip ${tagFilter===t?'on':''}" data-f="${esc(t)}">${esc(t)}</button>`).join('');
  const shown=its.filter(i=>!tagFilter||(tagFilter==="__must"?i.status==="must":i.tags.includes(tagFilter)));
  $("grid").innerHTML=shown.map(card).join('');
 }
@@ -522,6 +591,27 @@ function renderPlan(){
  $("cal").innerHTML=CAL.map(c=>`<div class="cal-row ${c.r?'red':''}"><div class="d">${c.d}</div><div>${c.n}</div></div>`).join('');
 }
 
+// ---- place details
+const detailDialog=$("detailDialog");let detailReturn=null;
+function openDetail(id){
+ const it=byId[id];if(!it)return;const zh=ZH[id]||[it.name,it.tldr,it.tip,it.tldr],cat=CATS[it.cat];
+ detailReturn=document.activeElement;
+ const red=it.red||xhsSearch(it),map="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(it.name+", "+it.area+", Leicester");
+ $("detailBody").innerHTML=`<div class="detail-cover">${cover(it)}${photo(it)}</div><div class="detail-content">
+ <div class="meta"><span class="dot" style="background:${cat.color}"></span>${esc(cat.name)} · ${esc(it.area)}</div>
+ <h2 id="detailTitle">${esc(zh[0])}</h2><p class="detail-en">${esc(it.name)}</p><p class="detail-summary">${esc(zh[1])}</p>
+ <div class="detail-grid">${it.facts.map(([k,v])=>`<div class="detail-fact"><b>${esc(FACT_ZH[k]||k)}</b>${esc(v)}</div>`).join('')}</div>
+ <div class="detail-section"><h3>${it.cat==="eat"?"怎么点、怎么安排":"怎么玩、怎么拍"}</h3><p>${esc(zh[3])}</p></div>
+ <div class="rednote-quote"><b>${it.red?"小红书原笔记推荐":"小红书搜索更多实测"}</b><br>${esc(it.red?zh[2]:"打开已填好地点关键词的小红书搜索，查看最新笔记、实拍图与近期评价。")}</div>
+ <div class="detail-actions"><a class="action-link red" href="${esc(red)}" target="_blank" rel="noopener">${it.red?"打开小红书原笔记 ↗":"在小红书搜索 ↗"}</a><a class="action-link" href="${map}" target="_blank" rel="noopener">Google 地图 ↗</a><a class="action-link" href="${esc(it.src)}" target="_blank" rel="noopener">营业信息 / 来源 ↗</a></div>
+ <p class="detail-disclaimer">小红书内容为旅行者个人体验；地址与营业信息另附来源。节日营业时间请在出发前再次确认。</p></div>`;
+ detailDialog.showModal();document.body.style.overflow="hidden";
+}
+function closeDetail(){if(detailDialog.open)detailDialog.close()}
+$("closeDetail").addEventListener('click',closeDetail);
+detailDialog.addEventListener('click',e=>{if(e.target===detailDialog){const r=detailDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDetail()}});
+detailDialog.addEventListener('close',()=>{document.body.style.overflow="";detailReturn?.focus()});
+
 // ---- router
 const VIEWS={home:"v-home",see:"v-list",eat:"v-list",shop:"v-list",christmas:"v-list",map:"v-map",plan:"v-plan"};
 let pendingJump=null;
@@ -540,22 +630,24 @@ function jump(id){const it=byId[id];if(!it)return;pendingJump=id;const h=it.cat=
 const ov=$("overlay"),q=$("q"),sres=$("sres");let sel=0,hits=[];
 function openS(){ov.classList.add('open');q.value='';doS();q.focus()}
 function closeS(){ov.classList.remove('open')}
-function doS(){const t=q.value.trim().toLowerCase();hits=ITEMS.filter(i=>!t||[i.name,i.area,i.tldr,i.tip,...i.tags,CATS[i.cat].name].join(' ').toLowerCase().includes(t)).slice(0,12);sel=0;drawS()}
-function drawS(){sres.innerHTML=hits.length?hits.map((i,k)=>`<li class="${k===sel?'sel':''}" data-id="${i.id}"><span class="dot" style="background:${PC[i.cat]}"></span><span>${esc(i.name)} <small>${esc(i.area)}</small></span></li>`).join(''):'<li><small>No matches</small></li>'}
+function doS(){const t=q.value.trim().toLowerCase();hits=ITEMS.filter(i=>!t||[i.name,i.area,i.tldr,i.tip,...i.tags,CATS[i.cat].name,...(ZH[i.id]||[])].join(' ').toLowerCase().includes(t)).slice(0,12);sel=0;drawS()}
+function drawS(){sres.innerHTML=hits.length?hits.map((i,k)=>`<li class="${k===sel?'sel':''}" data-id="${i.id}"><span class="dot" style="background:${PC[i.cat]}"></span><span>${esc(ZH[i.id][0])} <small>${esc(i.area)}</small></span></li>`).join(''):'<li><small>没有找到相关内容</small></li>'}
 
 // ---- photos: show when loaded, keep the drawing when blocked
 document.addEventListener('load',e=>{const t=e.target;if(t.classList&&t.classList.contains('ph'))t.parentNode.classList.add('ok')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.classList&&t.classList.contains('ph')){t.nextElementSibling?.remove();t.remove()}},true);
 // ---- events
 document.addEventListener('click',e=>{
- const b=e.target.closest('.been');if(b){const id=b.dataset.id;been[id]=!been[id];if(!been[id])delete been[id];saveBeen();b.setAttribute('aria-pressed',!!been[id]);b.textContent=been[id]?"✓ Been":"Been there?";return}
+ const b=e.target.closest('.been');if(b){const id=b.dataset.id;been[id]=!been[id];if(!been[id])delete been[id];saveBeen();b.setAttribute('aria-pressed',!!been[id]);b.textContent=been[id]?"✓ 已打卡":"标记打卡";return}
  const f=e.target.closest('[data-f]');if(f){tagFilter=f.dataset.f||null;const h=location.hash.slice(1);renderList(h==="christmas"?"xmas":h);return}
  const tg=e.target.closest('.card .chip[data-tag]');if(tg){tagFilter=tg.dataset.tag;const h=location.hash.slice(1);renderList(h==="christmas"?"xmas":h);return}
  const j=e.target.closest('[data-jump]');if(j){e.preventDefault();jump(j.dataset.jump);return}
+ const d=e.target.closest('[data-detail]');if(d&&!e.target.closest('a,.been,[data-tag]')){openDetail(d.dataset.detail);return}
  const p=e.target.closest('#mapSvg .pin,#pinList li');if(p){hi(p.dataset.id);if(e.detail>=1&&p.closest('#pinList')){jump(p.dataset.id)}else if(p.closest('#mapSvg')){jump(p.dataset.id)}return}
  const r=e.target.closest('#sres li[data-id]');if(r){closeS();jump(r.dataset.id);return}
  if(e.target===ov)closeS();
 });
+document.addEventListener('keydown',e=>{const c=e.target.closest('.card[data-detail]');if(c&&(e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();openDetail(c.dataset.detail)}});
 document.addEventListener('mouseover',e=>{const p=e.target.closest('#mapSvg .pin,#pinList li');if(p)hi(p.dataset.id)});
 $("mapSvg").addEventListener('keydown',e=>{const p=e.target.closest('.pin');if(p&&e.key==='Enter')jump(p.dataset.id)});
 $("openSearch").addEventListener('click',openS);

@@ -137,7 +137,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border);border
 <div class="stats" id="stats"></div>
 <div class="alert"><b>今年有变化：</b>Jubilee Square 在 2026 年圣诞季<b>没有溜冰场</b>，改成了有点灯、雪景树和透明冰屋的冬日花园。旧攻略仍可能提到溜冰场。另外，<b>12 月 25、26 日火车停运</b>。</div>
 <h2 class="sec-title">小红书 · 莱村干饭榜</h2>
-<div class="rednote-feature"><div class="rednote-list" id="rednotePicks"></div><a class="rednote-original" href="https://www.xiaohongshu.com/search_result?keyword=%E8%8E%B1%E6%96%AF%E7%89%B9%E5%90%83%E5%96%9D%E7%8E%A9%E4%B9%90%E5%90%88%E9%9B%86&source=web_search_result_notes" target="_blank" rel="noopener"><b>灵感来自小红书</b><span>《莱斯特吃喝玩乐合集·吃篇｜Top5必吃餐厅》</span><small>2025-08-31 · 在小红书搜索合集 ↗</small></a></div>
+<div class="rednote-feature"><div class="rednote-list" id="rednotePicks"></div><a class="rednote-original" href="https://www.xiaohongshu.com/search_result?keyword=%E8%8E%B1%E6%96%AF%E7%89%B9%E5%90%83%E5%96%9D%E7%8E%A9%E4%B9%90%E5%90%88%E9%9B%86&source=web_search_result_notes" data-xhs-home target="_blank" rel="noopener"><b>灵感来自小红书</b><span>《莱斯特吃喝玩乐合集·吃篇｜Top5必吃餐厅》</span><small>2025-08-31 · 在小红书搜索合集 ↗</small></a></div>
 <h2 class="sec-title">想去哪儿？</h2>
 <div class="cat-grid" id="catGrid"></div>
 <div class="two-col">
@@ -152,6 +152,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border);border
 .chip{display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--text-2);border:1px solid transparent;margin:0 4px 4px 0;cursor:pointer}
 .chip.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 button.chip{min-height:32px}
+@media(max-width:640px){.filters{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -20px 12px;padding:0 20px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.filters::-webkit-scrollbar{display:none}.filters .chip{flex:none;margin:0;white-space:nowrap}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
 .card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .12s,border-color .12s;cursor:pointer}
 .card:hover{transform:translateY(-2px);border-color:var(--accent)}
@@ -535,7 +536,16 @@ const fp=f=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComp
 const fpage=f=>"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f.replace(/ /g,"_"));
 function photo(it){const p=PHOTOS[it.id];if(!p)return "";return `<img class="ph" src="${fp(p.f)}" alt="Photo: ${esc(it.name)}" loading="lazy" referrerpolicy="no-referrer"><a class="credit" href="${fpage(p.f)}" target="_blank" rel="noopener">Photo: ${esc(p.by||"Wikimedia Commons")} · Wikimedia Commons</a>`}
 const FACT_ZH={When:"时间",Cost:"费用",Note:"注意",Time:"游玩时长",Tickets:"门票",Closed:"闭馆",Hours:"开放时间",Christmas:"圣诞安排","Getting there":"交通",Price:"价格",Diet:"饮食","Good for":"适合",Booking:"预订",Includes:"推荐店铺","Best for":"亮点"};
-const xhsSearch=it=>"https://www.xiaohongshu.com/search_result?keyword="+encodeURIComponent("莱斯特 "+(ZH[it.id]?.[0]||it.name))+"&source=web_search_result_notes";
+const xhsSearch=it=>"https://www.xiaohongshu.com/search_result?keyword="+encodeURIComponent("莱斯特 "+it.name)+"&source=web_search_result_notes";
+function openXhsQuery(query,web,e){
+ if(!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))return;
+ e.preventDefault();
+ const app="xhsdiscover://search/result?keyword="+encodeURIComponent(query);
+ const timer=setTimeout(()=>{window.location.href=web},1400);
+ document.addEventListener('visibilitychange',()=>clearTimeout(timer),{once:true});
+ window.location.href=app;
+}
+const openXhs=(it,e)=>openXhsQuery("莱斯特 "+it.name,xhsSearch(it),e);
 function card(it){
  const cat=CATS[it.cat],zh=ZH[it.id]||[it.name,it.tldr,it.tip,it.tldr];
  return `<article class="card" id="c-${it.id}" data-detail="${it.id}" tabindex="0" aria-label="查看${esc(zh[0])}详情">
@@ -612,7 +622,7 @@ function openDetail(id){
  <div class="detail-grid">${it.facts.map(([k,v])=>`<div class="detail-fact"><b>${esc(FACT_ZH[k]||k)}</b>${esc(v)}</div>`).join('')}</div>
  <div class="detail-section"><h3>${it.cat==="eat"?"怎么点、怎么安排":"怎么玩、怎么拍"}</h3><p>${esc(zh[3])}</p></div>
  <div class="rednote-quote"><b>${it.red?"小红书原笔记推荐":"小红书搜索更多实测"}</b><br>${esc(it.red?zh[2]:"打开已填好地点关键词的小红书搜索，查看最新笔记、实拍图与近期评价。")}</div>
- <div class="detail-actions"><a class="action-link red" href="${esc(red)}" target="_blank" rel="noopener">在小红书搜索这家店 ↗</a><a class="action-link" href="${map}" target="_blank" rel="noopener">Google 地图 ↗</a><a class="action-link" href="${esc(it.src)}" target="_blank" rel="noopener">营业信息 / 来源 ↗</a></div>
+ <div class="detail-actions"><a class="action-link red" href="${esc(red)}" data-xhs="${it.id}" target="_blank" rel="noopener">打开小红书 App 搜索 ↗</a><a class="action-link" href="${map}" target="_blank" rel="noopener">Google 地图 ↗</a><a class="action-link" href="${esc(it.src)}" target="_blank" rel="noopener">营业信息 / 来源 ↗</a></div>
  <p class="detail-disclaimer">小红书内容为旅行者个人体验；地址与营业信息另附来源。节日营业时间请在出发前再次确认。</p></div>`;
  detailDialog.showModal();document.body.style.overflow="hidden";
 }
@@ -647,6 +657,8 @@ document.addEventListener('load',e=>{const t=e.target;if(t.classList&&t.classLis
 document.addEventListener('error',e=>{const t=e.target;if(t.classList&&t.classList.contains('ph')){t.nextElementSibling?.remove();t.remove()}},true);
 // ---- events
 document.addEventListener('click',e=>{
+ const xh=e.target.closest('[data-xhs-home]');if(xh){openXhsQuery("莱斯特吃喝玩乐合集",xh.href,e);return}
+ const x=e.target.closest('[data-xhs]');if(x){openXhs(byId[x.dataset.xhs],e);return}
  const b=e.target.closest('.been');if(b){const id=b.dataset.id;been[id]=!been[id];if(!been[id])delete been[id];saveBeen();b.setAttribute('aria-pressed',!!been[id]);b.textContent=been[id]?"✓ 已打卡":"标记打卡";return}
  const f=e.target.closest('[data-f]');if(f){tagFilter=f.dataset.f||null;const h=location.hash.slice(1);renderList(h==="christmas"?"xmas":h);return}
  const tg=e.target.closest('.card .chip[data-tag]');if(tg){tagFilter=tg.dataset.tag;const h=location.hash.slice(1);renderList(h==="christmas"?"xmas":h);return}

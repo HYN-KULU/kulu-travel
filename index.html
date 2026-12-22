@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>莱斯特漫游手册 · Leicester Atlas</title>
-<meta name="claude:search" content="A personal travel guide website for a Christmas trip to Leicester, England, laid out like a reading-library site with a sticky top bar, search, category tiles and cards. It lists sights, restaurants, shops and festive spots, with an illustrated night-time hero, a schematic city map and a day-by-day plan. Similar to a travel notebook or city atlas.">
+<meta name="claude:search" content="A Chinese-language travel guide to Leicester, England, with a sticky top bar, search, category tiles and clickable detail cards. It lists sights, restaurants, shops and festive spots, with Xiaohongshu recommendations, an illustrated night-time hero and a schematic city map.">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fbfaf7,#161615);--surface:light-dark(#fff,#1e1e1c);--surface-2:light-dark(#f3f1ec,#262624);--border:light-dark(#e4e0d8,#353431);
@@ -42,7 +42,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border);border
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="#home"><span class="brand-mark">◆</span>Leicester<span class="full"> Atlas</span></a>
 <nav id="nav">
-<a href="#home">首页</a><a href="#see">逛景点</a><a href="#eat">吃美食</a><a href="#shop">去购物</a><a href="#christmas">圣诞季</a><a href="#map">地图</a><a href="#plan">行程</a>
+<a href="#home">首页</a><a href="#see">逛景点</a><a href="#eat">吃美食</a><a href="#shop">去购物</a><a href="#christmas">圣诞季</a><a href="#map">地图</a>
 </nav>
 <button class="search-btn" id="openSearch" aria-label="搜索">⌕ <span class="lbl">搜索</span><kbd>/</kbd></button>
 </div></header>
@@ -102,7 +102,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border);border
 </svg>
 <div class="hero-copy">
 <h1>在莱斯特，过圣诞</h1>
-<p>和 Tutu 一起逛莱村：古堡与火箭、咖喱与米粉、独立小店，还有冬夜里最值得看的灯。</p>
+<p>莱村漫游指南：古堡与火箭、咖喱与米粉、独立小店，还有冬夜里最值得看的灯。</p>
 <span class="when">2026 年 12 月 · 12 月 22 日更新 · 加入小红书推荐</span>
 </div>
 </section>
@@ -141,7 +141,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border);border
 <h2 class="sec-title">想去哪儿？</h2>
 <div class="cat-grid" id="catGrid"></div>
 <div class="two-col">
-<div><h2 class="sec-title">和 Tutu 的精选清单</h2><ul class="mini-list" id="topPicks"></ul></div>
+<div><h2 class="sec-title">莱斯特精选清单</h2><ul class="mini-list" id="topPicks"></ul></div>
 <div><h2 class="sec-title">圣诞周避坑提醒</h2><ul class="mini-list" id="watch"></ul></div>
 </div>
 </section>
@@ -204,27 +204,8 @@ button.chip{min-height:32px}
 </section>
 
 <style>
-.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.day{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
-.day h3{margin:0 0 2px;font-size:18px}.day .sub{font-size:13px;color:var(--text-2);margin-bottom:10px}
-.steps{list-style:none;margin:0;padding:0;border-left:2px solid var(--border);margin-left:6px}
-.steps li{position:relative;padding:0 0 12px 16px;font-size:14px}
-.steps li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--c,var(--accent));border:2px solid var(--surface)}
-.steps .t{font-size:12px;color:var(--text-3);display:block}
-.cal{display:grid;gap:6px;margin-top:8px}
-.cal-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:14px}
-.cal-row .d{font-weight:600}.cal-row .d small{display:block;font-weight:400;color:var(--text-3);font-size:12px}
-.cal-row.red{border-color:color-mix(in srgb,var(--xmas) 45%,var(--border));background:color-mix(in srgb,var(--xmas) 7%,var(--surface))}
 .note{font-size:13px;color:var(--text-3);margin-top:10px}
 </style>
-<section class="view" id="v-plan" hidden>
-<div class="page-head"><h1>Plan</h1><div class="muted">A loose three-day outline to share with Tutu, then the Christmas-week calendar. Swap days freely; everything in town is walkable.</div></div>
-<div class="days" id="days"></div>
-<h2 class="sec-title">Christmas week calendar</h2>
-<div class="cal" id="cal"></div>
-<p class="note">Opening times are from official pages where possible; holiday hours change, so check the venue's site the day before.</p>
-</section>
-
 <style>
 .sources{margin-top:48px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--text-2)}
 .sources ul{columns:2 280px;padding-left:18px;margin:6px 0}
@@ -395,7 +376,7 @@ const ITEMS=[
  facts:[["Hours","Mon–Sat 8–5"]],tip:"Right beside the Lanes; easy to combine.",x:54,y:56,src:"https://visitleicester.info/shops-and-market",tags:["market","local","bargains"]},
 {id:"golden",cat:"shop",kind:"jewel",name:"The Golden Mile",area:"Belgrave Road",status:"nice",
  tldr:"Leicester's famous South Asian high street: gold jewellery, saris, spices and sweet shops.",
- facts:[["Getting there","10–20 min walk north of the centre"]],tip:"Buy Indian sweets as a gift for Tutu's friends, then eat at Bobby's.",x:56,y:19,src:"https://pickyourtrail.com/blog/things-to-do-in-leicester/",tags:["indian","jewellery","spices","sweets"]},
+ facts:[["Getting there","10–20 min walk north of the centre"]],tip:"Buy Indian sweets as a gift for friends, then eat at Bobby's.",x:56,y:19,src:"https://pickyourtrail.com/blog/things-to-do-in-leicester/",tags:["indian","jewellery","spices","sweets"]},
 {id:"haymarket",cat:"shop",kind:"mall",name:"Haymarket Shopping Centre",area:"By the Clock Tower",status:"nice",
  tldr:"Billed as Britain's oldest shopping mall — handy for everyday shops right on the Christmas Market route.",
  facts:[["Good for","Quick errands"]],tip:"Its balcony over Humberstone Gate hosts the light switch-on.",x:56,y:41,src:"https://www.premierinn.com/gb/en/things-to-do/leicester/shopping-centres.html",tags:["mall","everyday"]},
@@ -410,24 +391,6 @@ const ITEMS=[
 const WATCH=[["12月25日","火车停运、车站关闭；大部分商店、博物馆和餐厅休息。"],["12月26日","火车仍然停运；尽量在 24 日提前抵达，或 27 日再出行。"],["24–26日","理查三世游客中心闭馆；31 日和 1 月 1 日也闭馆。"],["溜冰场","今年没有——Jubilee Square 已改成冬日花园。"],["提前预订","Northern Lights 分时段门票、圣诞周餐厅和演出。"],["日照很短","下午 4 点前就日落：上午逛博物馆，天黑后看灯。"]];
 
 const TOP=["northern","stars","market","kriii","kayal","bobbys","lanes","space"];
-
-const DAYS=[
- {t:"Day 1 · Old Town & lights",s:"All on foot, around the Cathedral",c:"var(--see)",st:[["10:00","Brunch at KAI","kai"],["11:00","King Richard III Visitor Centre","kriii"],["13:30","Cathedral & Light of Stars","stars"],["14:30","Lanes and arcades, tea at Mrs Bridge's","lanes"],["16:00","Christmas Market at dusk → Clock Tower tree","market"],["19:00","Dinner at Kayal","kayal"]]},
- {t:"Day 2 · Golden Mile & Abbey Park",s:"North side of the city",c:"var(--eat)",st:[["10:30","National Space Centre","space"],["14:00","Walk Abbey Park in daylight","abbey"],["15:30","Golden Mile shops and sweets","golden"],["17:30","Early dinner at Bobby's","bobbys"],["19:00","Northern Lights trail (booked slot)","northern"]]},
- {t:"Day 3 · Slow day",s:"Pick and mix",c:"var(--shop)",st:[["10:00","Bread and Honey, then New Walk museum","newwalk"],["12:30","Market Food Hall: pork pie and cheese","foodhall"],["14:00","Highcross & Jubilee Square igloos","jubilee"],["18:00","Hot pot at Mr Wang","mrwang"],["19:30","A Christmas show at Curve","shows"]]}
-];
-
-const CAL=[
- {d:"Tue 22 Dec",n:"Cristingle service at the Cathedral (free, with a craft for children). Everything else open as normal.",r:0},
- {d:"Wed 23 Dec",n:"Last full normal day for many shops and museums. Good day for KRIII.",r:0},
- {d:"Thu 24 Dec",n:"Christmas Eve: trains finish early; KRIII and the Guildhall closed; Cathedral holds Christmas Eve events.",r:1},
- {d:"Fri 25 Dec",n:"Christmas Day: no trains, nearly everything closed. Walk the lights; book Christmas lunch well ahead.",r:1},
- {d:"Sat 26 Dec",n:"Boxing Day: no trains. Sales start in many shops — check hours.",r:1},
- {d:"Sun 27 Dec",n:"Trains restart, often on a reduced timetable.",r:0},
- {d:"End Dec",n:"Christmas Market finishes; Northern Lights' last night is 31 Dec.",r:0},
- {d:"31 Dec – 1 Jan",n:"KRIII and the Guildhall closed (last year's pattern for the Guildhall).",r:1},
- {d:"5 Jan",n:"Last day of Light of Stars at the Cathedral.",r:0}
-];
 
 const PHOTOS={"tree": {"f": "Leicester Clock Tower wide view.jpg", "by": "NotFromUtrecht"}, "stars": {"f": "Leicester Cathedral exterior.jpg", "by": "Peter from Lincoln, CC BY 2.0"}, "cathedral": {"f": "Leicester Cathedral (26781284551).jpg", "by": "Jules & Jenny"}, "shows": {"f": "Curve Leicester full panorama.jpg", "by": ""}, "goldenlights": {"f": "Streets with festive lighting, Diwali Leicester - Belgrave Road England 2009.jpg", "by": "Matt Preston"}, "kriii": {"f": "King Richard III Visitor Centre - geograph.org.uk - 4203122.jpg", "by": "geograph.org.uk"}, "guildhall": {"f": "Leicester Guildhall.jpg", "by": ""}, "newarke": {"f": "Newarke Houses Museum Leicester.JPG", "by": "NotFromUtrecht"}, "jewry": {"f": "Jewry Wall and St Nicholas.jpg", "by": "NotFromUtrecht"}, "newwalk": {"f": "New Walk Museum main entrance.jpg", "by": "NotFromUtrecht"}, "space": {"f": "National Space Centre, Leicester.jpg", "by": ""}, "abbey": {"f": "Leicester Abbey nave and cloister.jpg", "by": "NotFromUtrecht"}, "bradgate": {"f": "Old John Bradgate Park.jpg", "by": "Duncan Harris"}, "bobbys": {"f": "Bobby’s, Belgrave Road, Golden Mile, Belgrave.jpg", "by": ""}, "lanes": {"f": "The Lanes, Leicester.jpg", "by": "NotFromUtrecht"}, "stmartins": {"f": "Silver Arcade Leicester.jpg", "by": "NotFromUtrecht"}, "highcross": {"f": "Highcross Leicester.jpg", "by": ""}, "market2": {"f": "Leicester Market 2009.jpg", "by": ""}, "golden": {"f": "The Golden Mile, Leicester - geograph.org.uk - 39485.jpg", "by": "Kate Jewell"}};
 const ZH={
@@ -451,7 +414,7 @@ kayal:["Kayal 南印度餐厅","莱斯特口碑很高的喀拉拉邦料理，椰
 bobbys:["Bobby's 印度素食","Golden Mile 老牌素食餐厅，从街头小吃到传统 thali 都有，适合一次尝很多口味。","纯素食；和 Golden Mile 灯饰、金饰店及甜品店一起逛。","thali 适合选择困难，想更有本地感可加一份印度甜点。饭点热闹，留一点等位时间。"],
 mowgli:["Mowgli 印度街头小吃","老城里的印度小盘菜，位置紧挨大教堂和 Lanes，逛街中途吃一顿很轻松。","不想吃正式大餐时来，几样小盘分享比单点主菜有趣。","把午餐、理查三世游客中心和 St Martin's Square 串起来，全程步行。"],
 bridge:["Mrs Bridge's 英式茶室","藏在 Loseby Lane 的传统小茶室，司康、凝脂奶油和一壶热茶是逛街后的经典休息。","店面不大，周末做好短暂等位准备。","点下午茶组合分享，再继续逛维多利亚拱廊；更适合慢坐，不适合赶时间。"],
-kai:["KAI 早午餐","St Martin's Square 人气 brunch，松饼、牛油果吐司和蛋类早餐都适合开启老城一天。","圣诞周尽量早去，避开晚起的排队高峰。","先吃 KAI，再步行去理查三世游客中心，是 Day 1 最省力的开场。"],
+kai:["KAI 早午餐","St Martin's Square 人气 brunch，松饼、牛油果吐司和蛋类早餐都适合开启老城一天。","圣诞周尽量早去，避开晚起的排队高峰。","先吃 KAI，再步行去理查三世游客中心，是游览老城省力的开场。"],
 breadhoney:["Bread and Honey 咖啡早午餐","King Street 独立咖啡馆，餐点现做，氛围比市中心连锁店安静。","主要在工作日白天营业，假期务必先核对时间。","和 New Walk 博物馆顺路，适合慢慢吃早餐、喝咖啡，再去散步。"],
 grand:["O.W at The Grand","The Grand Hotel 里更有仪式感的晚餐选择，适合把圣诞周的一晚留给正式聚餐。","通过 OpenTable 或酒店渠道确认菜单、着装与节日营业时间。","位置在 Granby Street，和 Curve 演出或火车站抵达都能方便衔接。"],
 mrwang:["王贵仁砂锅麻辣烫","自选食材和辣度，按称重计价；冷天想吃一口熟悉的热辣味道时很直接。","离 Highcross 和 Jubilee Square 约 2 分钟，适合逛街后吃。","除麻辣烫外也可看麻辣拌、砂锅和肉夹馍；两个人拿菜时先控制份量，称重容易超预期。"],
@@ -585,12 +548,6 @@ function renderMap(){
 }
 function hi(id){document.querySelectorAll('#mapSvg .pin,#pinList li').forEach(e=>e.classList.toggle('hi',e.dataset.id===id))}
 
-// ---- plan
-function renderPlan(){
- $("days").innerHTML=DAYS.map(d=>`<div class="day" style="--c:${d.c}"><h3>${d.t}</h3><div class="sub">${d.s}</div><ol class="steps">${d.st.map(([t,n,id])=>`<li><span class="t">${t}</span><a href="#${byId[id].cat==='xmas'?'christmas':byId[id].cat}" data-jump="${id}">${esc(n)}</a></li>`).join('')}</ol></div>`).join('');
- $("cal").innerHTML=CAL.map(c=>`<div class="cal-row ${c.r?'red':''}"><div class="d">${c.d}</div><div>${c.n}</div></div>`).join('');
-}
-
 // ---- place details
 const detailDialog=$("detailDialog");let detailReturn=null;
 function openDetail(id){
@@ -613,7 +570,7 @@ detailDialog.addEventListener('click',e=>{if(e.target===detailDialog){const r=de
 detailDialog.addEventListener('close',()=>{document.body.style.overflow="";detailReturn?.focus()});
 
 // ---- router
-const VIEWS={home:"v-home",see:"v-list",eat:"v-list",shop:"v-list",christmas:"v-list",map:"v-map",plan:"v-plan"};
+const VIEWS={home:"v-home",see:"v-list",eat:"v-list",shop:"v-list",christmas:"v-list",map:"v-map"};
 let pendingJump=null;
 function route(){
  let h=location.hash.slice(1);if(!VIEWS[h])h="home";
@@ -667,7 +624,7 @@ addEventListener('claude:export',e=>e.detail?.setRows?.('#grid',ITEMS.map(i=>({C
 curve(560,200,690,250,800,200,10);curve(800,200,900,245,990,215,8);curve(300,230,380,270,430,240,6);$("bulbs").innerHTML=b.join('');
 $("chalets").innerHTML=[40,170,300,560,920,1080].map(x=>`<g transform="translate(${x},318)"><polygon points="0,26 52,0 104,26" fill="#6b3f22"/><rect x="8" y="26" width="88" height="44" fill="#9a5d34"/><rect x="18" y="34" width="68" height="20" fill="#ffd27a"/><g fill="#fff" opacity=".9"><path d="M0 26 L52 0 L104 26" stroke="#fff" stroke-width="4" fill="none"/></g></g>`).join('')}
 
-renderHome();renderMap();renderPlan();
+renderHome();renderMap();
 addEventListener('hashchange',route);route();
 }
 </script>

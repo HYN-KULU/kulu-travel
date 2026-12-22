@@ -1,6 +1,6 @@
 # Leicester Atlas
 
-A Christmas trip guide to Leicester: sights, food, shops, festive spots, a map and a day plan.
+A Christmas travel guide to Leicester: sights, food, shops, festive spots and a map.
 It's a single static page (`index.html`) with no build step.
 
 ## Put it on GitHub Pages
@@ -27,7 +27,7 @@ exact Commons file name, and `by` is the credit.
 ## Editing places
 
 All places are in the `ITEMS` array in `index.html` (name, area, summary, facts, tip, tags,
-map position `x`/`y` from 0 to 100, and a source link). The day plan is `DAYS` and the
-Christmas-week calendar is `CAL`.
+map position `x`/`y` from 0 to 100, and a source link). Chinese card and detail content is in `ZH`;
+Xiaohongshu recommendations use the optional `red` link on each place.
 
 Information checked on 22 December 2026; check opening hours before you go.

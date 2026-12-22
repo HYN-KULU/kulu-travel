@@ -130,14 +130,10 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border);border
 .mini-list .tag{flex:none;font-size:12px;color:var(--text-3);width:72px}
 .alert{background:color-mix(in srgb,var(--xmas) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--xmas) 35%,var(--border));border-radius:var(--radius);padding:14px 18px;margin-top:22px}
 .alert b{color:var(--xmas)}
-.rednote-feature{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:14px}.rednote-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.rednote-pick{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:12px;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s}.rednote-pick:hover{transform:translateY(-2px);border-color:var(--xmas)}.rednote-pick .rank{display:block;color:var(--xmas);font:700 12px var(--mono);letter-spacing:.08em}.rednote-pick b{display:block;margin:5px 0 3px;font-size:15px}.rednote-pick small{color:var(--text-2);line-height:1.45;display:block}.rednote-original{display:flex;flex-direction:column;justify-content:center;padding:16px 18px;border-radius:var(--radius);background:#ff2442;color:#fff}.rednote-original:hover{text-decoration:none;background:#e91f3b}.rednote-original span{margin:5px 0;font-size:13px;line-height:1.5}.rednote-original small{color:#ffe2e7}.rednote-note{display:inline-flex;align-items:center;gap:5px;color:#ff5269;font-size:12px;font-weight:700}.rednote-note:hover{color:#ff2442}
-@media(max-width:900px){.rednote-feature{grid-template-columns:1fr}.rednote-list{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.rednote-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="view" id="v-home">
 <div class="stats" id="stats"></div>
 <div class="alert"><b>今年有变化：</b>Jubilee Square 在 2026 年圣诞季<b>没有溜冰场</b>，改成了有点灯、雪景树和透明冰屋的冬日花园。旧攻略仍可能提到溜冰场。另外，<b>12 月 25、26 日火车停运</b>。</div>
-<h2 class="sec-title">小红书 · 莱村干饭榜</h2>
-<div class="rednote-feature"><div class="rednote-list" id="rednotePicks"></div><a class="rednote-original" href="https://www.xiaohongshu.com/search_result?keyword=%E8%8E%B1%E6%96%AF%E7%89%B9%E5%90%83%E5%96%9D%E7%8E%A9%E4%B9%90%E5%90%88%E9%9B%86&source=web_search_result_notes" data-xhs-home target="_blank" rel="noopener"><b>灵感来自小红书</b><span>《莱斯特吃喝玩乐合集·吃篇｜Top5必吃餐厅》</span><small>2025-08-31 · 在小红书搜索合集 ↗</small></a></div>
 <h2 class="sec-title">想去哪儿？</h2>
 <div class="cat-grid" id="catGrid"></div>
 <div class="two-col">
@@ -567,7 +563,6 @@ function card(it){
 function renderHome(){
  const n=c=>ITEMS.filter(i=>i.cat===c).length;
  $("stats").innerHTML=[["see","个景点"],["eat","家餐厅"],["shop","个购物地"],["christmas","处圣诞氛围","xmas"]].map(([h,l,c])=>`<a href="#${h}"><b>${n(c||h)}</b><span>${l}</span></a>`).join('');
- $("rednotePicks").innerHTML=["jiangnan","wakaze","etci","guilin","jimmys"].map((id,k)=>{const i=byId[id],zh=ZH[id];return `<button class="rednote-pick" data-detail="${id}"><span class="rank">TOP ${k+1} · 小红书</span><b>${esc(zh[0])}</b><small>${esc(zh[1].split("，").slice(0,2).join("，"))}</small></button>`}).join('');
  $("catGrid").innerHTML=Object.entries(CATS).map(([k,c])=>{const its=ITEMS.filter(i=>i.cat===k);const h=k==="xmas"?"christmas":k;return `<a class="cat-tile" href="#${h}"><div class="cat-tile-head"><span class="dot" style="background:${c.color}"></span><h3>${c.name}</h3><span class="count">${its.length}</span></div><p>${c.desc}</p><ul>${its.filter(i=>i.status==="must").slice(0,4).map(i=>`<li>${esc(ZH[i.id][0])}</li>`).join('')}</ul></a>`}).join('');
  $("topPicks").innerHTML=TOP.map(id=>{const i=byId[id];return `<li><span class="tag"><span class="dot" style="background:${CATS[i.cat].color}"></span> ${CATS[i.cat].name}</span><a href="#${i.cat==='xmas'?'christmas':i.cat}" data-jump="${i.id}">${esc(ZH[i.id][0])}</a></li>`}).join('');
  $("watch").innerHTML=WATCH.map(([a,b])=>`<li><span class="tag">${a}</span><span>${b}</span></li>`).join('');
@@ -659,7 +654,6 @@ document.addEventListener('load',e=>{const t=e.target;if(t.classList&&t.classLis
 document.addEventListener('error',e=>{const t=e.target;if(t.classList&&t.classList.contains('ph')){t.nextElementSibling?.remove();t.remove()}},true);
 // ---- events
 document.addEventListener('click',e=>{
- const xh=e.target.closest('[data-xhs-home]');if(xh){openXhsQuery("莱斯特吃喝玩乐合集",xh.href,e);return}
  const x=e.target.closest('[data-xhs]');if(x){openXhs(byId[x.dataset.xhs],e);return}
  const b=e.target.closest('.been');if(b){const id=b.dataset.id;been[id]=!been[id];if(!been[id])delete been[id];saveBeen();b.setAttribute('aria-pressed',!!been[id]);b.textContent=been[id]?"✓ 已打卡":"标记打卡";return}
  const f=e.target.closest('[data-f]');if(f){tagFilter=f.dataset.f||null;const h=location.hash.slice(1);renderList(h==="christmas"?"xmas":h);return}
